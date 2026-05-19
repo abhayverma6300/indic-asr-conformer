@@ -1,0 +1,164 @@
+# inference_config.yaml — Configuration for the Indic Conformer ASR system
+#
+# This file documents all supported settings for every inference backend.
+# Values shown are defaults.  Override via CLI flags or environment variables.
+#
+# Backends:
+#   cpu    — TorchScript on CPU           (always works, ~5–30× RTF)
+#   mps    — TorchScript on Apple MPS     (macOS M-series, ~0.3–1× RTF)
+#   cuda   — TorchScript on NVIDIA GPU    (~0.05–0.2× RTF)
+#   nemo   — NVIDIA NeMo checkpoint       (any device)
+#   triton — NVIDIA Triton server         (HTTP or gRPC, GPU-backed)
+#
+# Auto-detection priority when --backend is not specified:
+#   cuda > mps > nemo > cpu   (triton always requires explicit --backend triton)
+
+
+# ── Global ─────────────────────────────────────────────────────────────────────
+
+model:
+  default_language: hi          # ISO 639-1 / BCP-47 code; used when --language is omitted
+  sample_rate: 16000            # model expects 16 kHz mono audio
+  vocab_size: 5633              # full multilingual vocabulary (5376 language tokens + blank + specials)
+
+audio:
+  sample_rate: 16000
+  channels: 1                   # mono
+  supported_formats:
+    - wav
+    - flac
+    - mp3
+    - ogg
+    - m4a
+    - opus
+
+
+# ── TorchScript backend (cpu / mps / cuda) ─────────────────────────────────────
+#
+# Used by:  inference/transcribe.py --backend cpu|mps|cuda
+#           inference/cpu_infer.py
+#           inference/server.py  (ASR_BACKEND=cpu|mps|cuda)
+
+torchscript:
+  preprocessor: extracted_models/preprocessor.pt
+
+  # AM model paths — each variant is patched for its target device.
+  # patch_am_cpu.py  → am_model_cpu.pt   (removes CUDA-only ops)
+  # patch_am_mps.py  → am_model_mps.pt   (replaces MPS-unsupported ops)
+  # (no patch needed for cuda; fp16 conversion is done at load time)
+  am_model:
+    cpu:  extracted_models/am_model_cpu.pt
+    mps:  extracted_models/am_model_mps.pt   # falls back to cpu if missing
+    cuda: extracted_models/am_model_cuda.pt  # falls back to cpu if missing
+
+  # CTC decoder
+  decoder:
+    lm_path:    extracted_models/lm/indic_lm.bin   # KenLM binary; set to null to disable
+    alpha:      0.1     # LM weight (higher = trust LM more)
+    beta:      -1.0     # word insertion penalty (negative = penalise extra insertions)
+    beam_width: 128     # beam-search width (trade-off: quality vs speed)
+    beam_prune_logp: -15.0
+
+  # CUDA-specific
+  cuda:
+    fp16: false         # set true to use fp16 AM forward pass (~2× speed, minimal accuracy loss)
+    # Tune thread count for CPU with:
+    #   OMP_NUM_THREADS=8 python inference/transcribe.py ...
+
+
+# ── NeMo backend ───────────────────────────────────────────────────────────────
+#
+# Used by:  inference/transcribe.py --backend nemo
+#           inference/nemo_infer.py
+#           inference/server.py  (ASR_BACKEND=nemo)
+
+nemo:
+  checkpoint: extracted_models/600m_trained_60epochs.nemo
+
+  device: auto          # auto | cpu | mps | cuda
+  fp16:   false         # CUDA only; halves VRAM usage
+
+  # Batch size for model.transcribe(batch_paths).
+  # Larger batches reduce per-file overhead but need more RAM/VRAM.
+  # Recommended starting points:
+  #   cpu  : 1
+  #   mps  : 2
+  #   cuda : 4–8  (depends on GPU VRAM and audio length)
+  batch_size: 1
+
+  # NeMo model classes tried in order (first one that loads wins).
+  # The multilingual Conformer is almost always EncDecCTCModelBPE.
+  model_classes:
+    - nemo.collections.asr.models.EncDecCTCModelBPE
+    - nemo.collections.asr.models.EncDecCTCModel
+    - nemo.collections.asr.models.EncDecRNNTBPEModel
+    - nemo.collections.asr.models.EncDecRNNTModel
+
+
+# ── Triton Inference Server backend ────────────────────────────────────────────
+#
+# Used by:  inference/transcribe.py --backend triton
+#           inference/triton_client.py
+#           inference/server.py  (ASR_BACKEND=triton)
+#
+# Start the server:  bash scripts/start_server.sh
+# Default ports:
+#   8000 — HTTP inference + health + metrics
+#   8001 — gRPC inference
+#   8002 — Prometheus metrics scrape endpoint
+
+triton:
+  url:      localhost:8000   # HTTP address (host:port)
+  grpc_url: localhost:8001   # gRPC address (host:port)
+  protocol: http             # http | grpc  (grpc can be faster for large payloads)
+  model:    asr_am_ensemble  # ensemble model name in the Triton model repository
+
+  # Ensemble input tensors (from config.pbtxt):
+  #   AUDIO_SIGNAL   FP32  [1, T]   raw 16 kHz waveform
+  #   NUM_SAMPLES    INT32 [1, 1]   length of waveform
+  #   LANG_ID        BYTES [1, 1]   language code string ("hi", "bn", ...)
+  #   HOTWORD_LIST   BYTES [1, N]   (optional) words to boost
+  #   HOTWORD_WEIGHT FP32  [1, N]   (optional) per-hotword weights
+  #   ALPHA          FP32  [1, 1]   (optional) LM weight override
+  #   BETA           FP32  [1, 1]   (optional) word insertion penalty override
+  #
+  # Ensemble output tensors:
+  #   TRANSCRIPTS    BYTES [-1]     decoded transcript string
+
+  decoder:
+    alpha:      0.1     # LM weight passed to server-side beam decoder
+    beta:      -1.0     # word insertion penalty (server-side)
+    beam_width: 128     # set server-side in config.pbtxt
+
+
+# ── REST API server ─────────────────────────────────────────────────────────────
+#
+# inference/server.py wraps any of the above backends as an HTTP API.
+# Environment variables override these defaults at runtime.
+
+server:
+  host:    0.0.0.0
+  port:    8000
+  workers: 1            # increase for CPU-bound workloads (each worker loads a full model copy)
+  timeout: 120          # per-request timeout in seconds
+
+  # The backend the server uses — any of the five above.
+  # Set via ASR_BACKEND env var or --backend flag.
+  backend: cpu
+
+
+# ── Output format ───────────────────────────────────────────────────────────────
+
+output:
+  format:     jsonl       # jsonl | json | text
+  timestamps: false       # word-level timestamps (not yet supported)
+  confidence: false       # per-token confidence scores (not yet supported)
+  rtf:        true        # include real-time factor in every result record
+
+
+# ── Evaluation ─────────────────────────────────────────────────────────────────
+
+evaluation:
+  results_dir: results/
+  decode_mode: both       # greedy | beam_lm | both  (both = report greedy & LM-decoded WER)
+  max_parallel: 1         # parallel evaluation workers (increase with care — each loads a model)

@@ -1,0 +1,31 @@
+# ── CPU inference (no GPU needed) ──────────────────────────
+torch>=2.1.0              # TorchScript model loading
+torchaudio>=2.1.0         # audio utilities
+pyctcdecode>=0.5.0        # CTC beam search decoder
+# kenlm                   # install via: pip install https://github.com/kpu/kenlm/archive/master.zip
+# nemo_toolkit[asr]       # optional: pip install nemo_toolkit[asr]  (heavier, Mode A)
+resampy>=0.4.2            # audio resampling
+
+# ── Triton inference client (GPU server mode) ───────────────
+tritonclient[http]>=2.52.0
+tritonclient[grpc]>=2.52.0
+
+# Audio processing
+soundfile>=0.12.1
+numpy>=1.24.0
+resampy>=0.4.2          # for resampling non-16kHz audio
+
+# Evaluation / metrics
+datasets>=2.18.0
+jiwer>=3.0.4
+
+# HuggingFace login (needed for Common Voice)
+huggingface_hub>=0.22.0
+
+# REST API server wrapper (optional)
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9
+
+# Notebook demo (optional)
+jupyter>=1.0.0

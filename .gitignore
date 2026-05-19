@@ -1,0 +1,113 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.DS_Store
+.env
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+test.ipynb
+.ipynb_checkpoints/
+
+# ── Large model weights (host on HuggingFace / Docker, never git) ────────────
+extracted_models/
+extracted_models_v3/
+*.nemo
+*.pt
+*.pth
+*.onnx
+
+# ── KenLM source + build (install via pip or build from source) ──────────────
+kenlm/
+
+# ── LM corpus & binaries (too large — rebuild with scripts/) ──────────────────
+lm/hindi/corpus.txt
+lm/hindi/corpus_old.txt
+lm/hindi/corpus.tmp
+lm/hindi/*.arpa
+lm/hindi/hi.bin
+lm/hindi/logit_cache.npz
+lm/docker/
+# Committed: lm/hindi/unigrams.txt  lm/hindi/tune_results*.csv
+
+# ── Datasets (download at eval time) ─────────────────────────────────────────
+vistaar_data/
+data/
+
+# ── Audio scratch files ──────────────────────────────────────────────────────
+*.wav
+*.flac
+*.mp3
+*.ogg
+*.m4a
+*.opus
+
+# ── Results / outputs ────────────────────────────────────────────────────────
+audio_uploads/
+
+# ── Triton / CUDA artefacts ──────────────────────────────────────────────────
+*.trt
+*.engine
+*.plan
+
+# ── IDE / editor ─────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── LM experiment dirs (large binaries, rebuild with scripts/) ───────────────
+lm/hindi_10m/
+lm/hindi_asr/
+
+# ── Old / intermediate result files ──────────────────────────────────────────
+results/vistaar_results_OLD.json
+results/vistaar_results_v3.json
+# vistaar_results.json is the old v1-model run, not the current model
+results/vistaar_results.json
+# tune_results_v2.csv and tune_results.csv: produced before WER normaliser fix — wrong numbers
+lm/hindi/tune_results_v2.csv
+lm/hindi/tune_results.csv
+# tune_results_docker.csv: internal experiment for Docker-6gram LM
+lm/hindi/tune_results_docker.csv
+
+# ── Superseded scripts (replaced by build_hindi_lm.py / eval_lm_from_logits.py)
+scripts/collect_lm_corpus.py
+scripts/compare_lms.py
+scripts/eval_hindi_lm.py
+scripts/train_kenlm_hindi.sh
+
+# ── Triton serving (added in later push) ─────────────────────────────────────
+triton/
+inference/triton_client.py
+scripts/start_server.sh
+docker-compose.yml
+evaluation/eval_commonvoice.py
+evaluation/eval_fleurs.py
+
+# ── Internal / dev tooling ────────────────────────────────────────────────────
+scripts/explore_container.sh
+scripts/extract_models.sh
+scripts/inspect_models.sh
+scripts/inspect_nemo.py
+scripts/probe_dataset.py
+scripts/mem_profile.py
+scripts/run_full_eval.sh
+scripts/test_pipeline.py
+scripts/test_pipeline_cpu.py
+scripts/make_unigrams.py
+inference/nemo_infer.py
+evaluation/eval_indicsuperb.py
+evaluation/triton_eval_base.py
+
+# ── Accidental files ──────────────────────────────────────────────────────────
+--alpha
+--lm
+
+# ── Misc working files ────────────────────────────────────────────────────────
+notes.txt
+cleanup_and_init.sh

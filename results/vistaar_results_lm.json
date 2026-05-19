@@ -1,0 +1,328 @@
+{
+  "language": "hi",
+  "logit_cache": "/Users/abhay/Projects/indic-asr-conformer/lm/hindi/logit_cache.npz",
+  "results_by_dataset": {
+    "commonvoice": {
+      "num_samples": 1727,
+      "greedy_wer": 16.574,
+      "lm_runs": {
+        "V3-624M": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/extracted_models_v3/lm/indic_lm.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 13.2145,
+          "delta_pp": -3.3595
+        },
+        "Docker-6gram": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/docker/hi_6gram_on_train.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 16.2538,
+          "delta_pp": -0.3202
+        },
+        "Ours-145M": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/hindi/hi.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 12.5438,
+          "delta_pp": -4.0302
+        },
+        "Ours-10M": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/hindi_10m/hi.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 12.4773,
+          "delta_pp": -4.0967
+        },
+        "Ours-5M_asr": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/hindi_asr/hi.bin",
+          "alpha": 0.4,
+          "beta": 1.5,
+          "beam_width": 100,
+          "lm_wer": 12.2115,
+          "delta_pp": -4.3625
+        }
+      }
+    },
+    "fleurs": {
+      "num_samples": 418,
+      "greedy_wer": 12.6767,
+      "lm_runs": {
+        "V3-624M": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/extracted_models_v3/lm/indic_lm.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 11.4759,
+          "delta_pp": -1.2009
+        },
+        "Docker-6gram": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/docker/hi_6gram_on_train.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 12.4927,
+          "delta_pp": -0.184
+        },
+        "Ours-145M": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/hindi/hi.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 11.1757,
+          "delta_pp": -1.5011
+        },
+        "Ours-10M": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/hindi_10m/hi.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 11.1369,
+          "delta_pp": -1.5398
+        },
+        "Ours-5M_asr": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/hindi_asr/hi.bin",
+          "alpha": 0.4,
+          "beta": 1.5,
+          "beam_width": 100,
+          "lm_wer": 11.011,
+          "delta_pp": -1.6657
+        }
+      }
+    },
+    "gramvaani": {
+      "num_samples": 1032,
+      "greedy_wer": 27.6127,
+      "lm_runs": {
+        "V3-624M": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/extracted_models_v3/lm/indic_lm.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 24.3424,
+          "delta_pp": -3.2703
+        },
+        "Docker-6gram": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/docker/hi_6gram_on_train.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 25.2377,
+          "delta_pp": -2.3751
+        },
+        "Ours-145M": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/hindi/hi.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 24.0872,
+          "delta_pp": -3.5256
+        },
+        "Ours-10M": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/hindi_10m/hi.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 24.028,
+          "delta_pp": -3.5848
+        },
+        "Ours-5M_asr": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/hindi_asr/hi.bin",
+          "alpha": 0.4,
+          "beta": 1.5,
+          "beam_width": 100,
+          "lm_wer": 23.1882,
+          "delta_pp": -4.4245
+        }
+      }
+    },
+    "indictts": {
+      "num_samples": 100,
+      "greedy_wer": 9.4887,
+      "lm_runs": {
+        "V3-624M": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/extracted_models_v3/lm/indic_lm.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 9.5379,
+          "delta_pp": 0.0492
+        },
+        "Docker-6gram": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/docker/hi_6gram_on_train.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 10.4228,
+          "delta_pp": 0.9341
+        },
+        "Ours-145M": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/hindi/hi.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 8.5546,
+          "delta_pp": -0.9341
+        },
+        "Ours-10M": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/hindi_10m/hi.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 8.6529,
+          "delta_pp": -0.8358
+        },
+        "Ours-5M_asr": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/hindi_asr/hi.bin",
+          "alpha": 0.4,
+          "beta": 1.5,
+          "beam_width": 100,
+          "lm_wer": 8.3088,
+          "delta_pp": -1.1799
+        }
+      }
+    },
+    "kathbath": {
+      "num_samples": 1929,
+      "greedy_wer": 10.3416,
+      "lm_runs": {
+        "V3-624M": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/extracted_models_v3/lm/indic_lm.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 9.5849,
+          "delta_pp": -0.7567
+        },
+        "Docker-6gram": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/docker/hi_6gram_on_train.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 11.0452,
+          "delta_pp": 0.7036
+        },
+        "Ours-145M": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/hindi/hi.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 8.9964,
+          "delta_pp": -1.3453
+        },
+        "Ours-10M": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/hindi_10m/hi.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 9.045,
+          "delta_pp": -1.2966
+        },
+        "Ours-5M_asr": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/hindi_asr/hi.bin",
+          "alpha": 0.4,
+          "beta": 1.5,
+          "beam_width": 100,
+          "lm_wer": 8.7795,
+          "delta_pp": -1.5621
+        }
+      }
+    },
+    "kathbath_noisy": {
+      "num_samples": 1929,
+      "greedy_wer": 11.8595,
+      "lm_runs": {
+        "V3-624M": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/extracted_models_v3/lm/indic_lm.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 10.8284,
+          "delta_pp": -1.0311
+        },
+        "Docker-6gram": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/docker/hi_6gram_on_train.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 12.833,
+          "delta_pp": 0.9735
+        },
+        "Ours-145M": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/hindi/hi.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 10.1867,
+          "delta_pp": -1.6727
+        },
+        "Ours-10M": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/hindi_10m/hi.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 10.2177,
+          "delta_pp": -1.6417
+        },
+        "Ours-5M_asr": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/hindi_asr/hi.bin",
+          "alpha": 0.4,
+          "beta": 1.5,
+          "beam_width": 100,
+          "lm_wer": 9.9035,
+          "delta_pp": -1.9559
+        }
+      }
+    },
+    "mucs": {
+      "num_samples": 3897,
+      "greedy_wer": 10.4079,
+      "lm_runs": {
+        "V3-624M": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/extracted_models_v3/lm/indic_lm.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 8.9658,
+          "delta_pp": -1.4421
+        },
+        "Docker-6gram": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/docker/hi_6gram_on_train.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 9.7533,
+          "delta_pp": -0.6546
+        },
+        "Ours-145M": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/hindi/hi.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 9.0537,
+          "delta_pp": -1.3542
+        },
+        "Ours-10M": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/hindi_10m/hi.bin",
+          "alpha": 0.3,
+          "beta": 1.0,
+          "beam_width": 100,
+          "lm_wer": 8.9514,
+          "delta_pp": -1.4564
+        },
+        "Ours-5M_asr": {
+          "lm_path": "/Users/abhay/Projects/indic-asr-conformer/lm/hindi_asr/hi.bin",
+          "alpha": 0.4,
+          "beta": 1.5,
+          "beam_width": 100,
+          "lm_wer": 8.6303,
+          "delta_pp": -1.7776
+        }
+      }
+    }
+  }
+}

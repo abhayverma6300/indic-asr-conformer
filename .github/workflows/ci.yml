@@ -1,0 +1,41 @@
+name: CI — Lint & Smoke Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install linters
+        run: pip install ruff
+      - name: Lint
+        run: ruff check inference/ evaluation/ scripts/
+
+  smoke-test:
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install jiwer soundfile numpy
+      - name: Test metric computation
+        run: |
+          python -c "
+          import sys; sys.path.insert(0, '.')
+          from evaluation.compute_metrics import compute_wer, compute_cer
+          refs = ['यह एक परीक्षण है']
+          hyps = ['यह एक परीक्षण है']
+          assert compute_wer(refs, hyps) == 0.0, 'WER should be 0 for identical strings'
+          print('✅ Metric tests passed')
+          "
