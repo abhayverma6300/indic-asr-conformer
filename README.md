@@ -86,7 +86,7 @@ The model is exported as TorchScript. Inference requires only `torch` and `torch
 Weights are hosted on HuggingFace. The repo expects them under `extracted_models_v3/`.
 
 ```bash
-huggingface-cli download paperships/indic-conformer-600m --local-dir extracted_models_v3/
+huggingface-cli download Abhay-Verma031/indic-conformer-600m --local-dir extracted_models_v3/
 ```
 
 Files:
@@ -351,6 +351,6 @@ Apache 2.0 — see [LICENSE](LICENSE).
   author = {Abhay},
   title  = {Indic Conformer ASR — 600M},
   year   = {2026},
-  url    = {https://huggingface.co/paperships/indic-conformer-600m}
+  url    = {https://huggingface.co/Abhay-Verma031/indic-conformer-600m}
 }
 ```
